@@ -4,6 +4,7 @@ import { company, profile } from '../../data/company';
 import { footerNavigation } from '../../data/navigation';
 import { paths } from '../../routes/paths';
 import { EnquiryForm } from '../forms/EnquiryForm';
+import { SplitHeading } from '../motion/SplitHeading';
 import { ContactStrip } from './ContactStrip';
 
 /** Pages whose main content is already a form do not repeat one in the footer. */
@@ -14,7 +15,7 @@ const NavColumn = ({ title, links }: { title: string; links: { label: string; to
     <h2 className="text-lg">{title}</h2>
     <ul className="mt-3">
       {links.map((l) => (
-        <li key={l.to}><Link to={l.to} className="block py-1.5 leading-snug text-white/80 underline-offset-4 hover:text-white hover:underline">{l.label}</Link></li>
+        <li key={l.to}><Link to={l.to} className="block py-1.5 leading-snug text-white/80 underline-offset-4 transition-transform duration-300 hover:translate-x-1.5 hover:text-white">{l.label}</Link></li>
       ))}
     </ul>
   </nav>
@@ -27,10 +28,12 @@ export const Footer = () => {
     <footer>
       <ContactStrip />
       <div className="on-dark bg-ink text-white">
+        <div className="shell pt-14 md:pt-24">
+          <SplitHeading as="p" className="footer-name">{company.name}</SplitHeading>
+        </div>
         <div className={`shell grid gap-14 py-14 md:py-20 ${showForm ? 'lg:grid-cols-[1.35fr_1fr] lg:gap-20' : ''}`}>
           <div>
-            <p className="max-w-[16ch] text-3xl leading-tight font-semibold md:text-4xl" style={{ fontStretch: '114%' }}>{company.name}</p>
-            <h2 className="mt-8 text-lg">About industry</h2>
+            <h2 className="text-lg">About industry</h2>
             <p className="mt-2 max-w-[62ch] text-white/80">{profile}</p>
             <Link to={paths.about} className="text-link mt-3 inline-block py-1.5 font-semibold">Read more about us</Link>
             <div className="mt-10 grid gap-10 xs:grid-cols-2">

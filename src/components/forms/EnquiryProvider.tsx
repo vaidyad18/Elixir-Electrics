@@ -26,7 +26,7 @@ export const EnquiryProvider = ({ children }: { children: ReactNode }) => {
         <div className="p-6 sm:p-9">
           <div className="mb-6 flex items-start justify-between gap-4">
             <h2 id="enquiry-title" className="text-2xl sm:text-3xl">Send enquiry</h2>
-            <button type="button" aria-label="Close" onClick={() => dialogRef.current?.close()} className="-mt-1 -mr-2 flex size-11 items-center justify-center hover:bg-panel">
+            <button type="button" aria-label="Close" onClick={() => dialogRef.current?.close()} className="-mt-1 -mr-2 flex size-11 items-center justify-center hover:bg-panel [&>svg]:transition-transform [&>svg]:duration-300 hover:[&>svg]:rotate-90">
               <X aria-hidden="true" />
             </button>
           </div>

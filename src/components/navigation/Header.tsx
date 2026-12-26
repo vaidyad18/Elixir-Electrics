@@ -9,8 +9,7 @@ import { Button } from '../common/Button';
 import { ProductsMenu } from './ProductsMenu';
 import { SearchForm } from './SearchForm';
 
-const item = 'flex h-full items-center border-b-3 border-transparent text-base font-medium hover:border-line';
-const activeItem = 'border-lime! font-semibold';
+const item = 'nav-item flex h-full items-center text-base font-medium';
 
 export const Header = () => {
   const { openEnquiry } = useEnquiry();
@@ -53,7 +52,7 @@ export const Header = () => {
           <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="ml-auto underline-offset-4 hover:underline">WhatsApp</a>
         </div>
       </section>
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-line bg-white">
+      <header ref={headerRef} className="site-header sticky top-0 z-30 border-b border-line bg-white">
         <div className="shell flex h-18 items-center gap-8 lg:h-20">
           <Link to="/" aria-label={`V-Safe by ${company.name}, home`} className="shrink-0">
             <img src={logo} width={348} height={100} alt="V-Safe" className="h-9 w-auto lg:h-10" />
@@ -63,12 +62,12 @@ export const Header = () => {
               {mainNavigation.map((n) => (
                 <li key={n.to} className="h-full">
                   {n.hasMenu ? (
-                    <button type="button" aria-expanded={panel === 'products'} aria-controls="products-panel" onClick={() => toggle('products')} className={`${item} gap-1 ${productsActive ? activeItem : ''}`}>
+                    <button type="button" aria-expanded={panel === 'products'} aria-controls="products-panel" onClick={() => toggle('products')} data-active={productsActive || undefined} className={`${item} gap-1`}>
                       {n.label}
-                      <ChevronDown aria-hidden="true" className={`size-4 transition-transform ${panel === 'products' ? 'rotate-180' : ''}`} />
+                      <ChevronDown aria-hidden="true" className={`size-4 transition-transform duration-300 ${panel === 'products' ? 'rotate-180' : ''}`} />
                     </button>
                   ) : (
-                    <NavLink to={n.to} end className={({ isActive }) => `${item} ${isActive ? activeItem : ''}`}>{n.label}</NavLink>
+                    <NavLink to={n.to} end className={item}>{n.label}</NavLink>
                   )}
                 </li>
               ))}
@@ -84,19 +83,20 @@ export const Header = () => {
             </button>
           </div>
         </div>
-        <div id="products-panel" hidden={panel !== 'products'} onClick={closeOnLink(() => setPanel(null))} className="absolute inset-x-0 top-full border-b border-line bg-white">
-          <div className="shell py-9"><ProductsMenu /></div>
+        <div id="products-panel" hidden={panel !== 'products'} onClick={closeOnLink(() => setPanel(null))} className="menu-panel absolute inset-x-0 top-full border-b border-line bg-white">
+          <div className="shell py-9"><ProductsMenu preview /></div>
         </div>
-        <div id="search-panel" hidden={panel !== 'search'} className="absolute inset-x-0 top-full border-b border-line bg-white">
+        <div id="search-panel" hidden={panel !== 'search'} className="menu-panel absolute inset-x-0 top-full border-b border-line bg-white">
           <div className="shell max-w-3xl py-6">{panel === 'search' && <SearchForm autoFocus onSubmitted={() => setPanel(null)} />}</div>
         </div>
+        <div aria-hidden="true" className="read-progress absolute inset-x-0 -bottom-px h-[3px] bg-lime" />
       </header>
 
       <dialog
         ref={drawerRef}
         aria-label="Menu"
         onClick={(e) => { if (e.target === e.currentTarget) closeDrawer(); else closeOnLink(closeDrawer)(e); }}
-        className="m-0 ml-auto h-dvh max-h-none w-[min(24rem,100%)] max-w-none overflow-y-auto bg-white p-0 text-ink backdrop:bg-ink-deep/70 lg:hidden"
+        className="drawer m-0 ml-auto h-dvh max-h-none w-[min(24rem,100%)] max-w-none overflow-y-auto bg-white p-0 text-ink lg:hidden"
       >
         <div className="flex h-18 items-center justify-between border-b border-line px-5">
           <span className="text-lg font-semibold">Menu</span>

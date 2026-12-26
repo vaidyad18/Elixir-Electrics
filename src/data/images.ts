@@ -1,4 +1,4 @@
-import type { Marking, ProductImageKey } from '../types';
+import type { DeviceKind, Marking, ProductImageKey } from '../types';
 
 const files = import.meta.glob<string>('../assets/products/*.webp', { eager: true, import: 'default' });
 
@@ -48,4 +48,10 @@ export const productImages: Record<ProductImageKey, ImageRecord> = {
   'dp-enclosure': record('dp-enclosure', 317, 491, 'panel', [{ label: 'Marked rating', value: 'DP C32' }]),
   'modular-1p': record('modular-1p', 406, 491, 'panel', [{ label: 'Marked rating', value: 'C32, 1P' }]),
   'modular-2p': record('modular-2p', 492, 456, 'panel', [{ label: 'Marked rating', value: 'C32, 2P' }]),
+};
+
+/** The enclosure and modular units contain MCBs, so they share the circuit breaker symbol. */
+export const deviceKind = (key: ProductImageKey): DeviceKind => {
+  const prefix = key.split('-')[0];
+  return prefix === 'isolator' || prefix === 'rccb' || prefix === 'changeover' ? prefix : 'mcb';
 };

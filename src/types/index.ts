@@ -11,6 +11,9 @@ export type ProductImageKey =
   | 'rccb-2p' | 'rccb-4p'
   | 'dp-enclosure' | 'modular-1p' | 'modular-2p';
 
+/** Type of switching device, used to choose its diagram symbol. */
+export type DeviceKind = 'mcb' | 'isolator' | 'rccb' | 'changeover';
+
 export interface Marking {
   label: string;
   value: string;

@@ -1,8 +1,10 @@
 import { useSearchParams } from 'react-router';
 import { Button } from '../components/common/Button';
+import { SwitchSymbol } from '../components/common/SwitchSymbol';
 import { PageHeader } from '../components/common/PageHeader';
 import { ProductGrid } from '../components/products/ProductGrid';
 import { categories, getCategory } from '../data/categories';
+import { deviceKind } from '../data/images';
 import { products } from '../data/products';
 import { useHydrated } from '../hooks/useHydrated';
 import { filterProducts } from '../lib/filterProducts';
@@ -23,17 +25,18 @@ export const Products = () => {
 
   return (
     <>
-      <PageHeader title="Products" trail={[{ label: 'Products' }]} />
-      <section className="shell pt-8 pb-10 md:pt-10 md:pb-20">
-        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+      <PageHeader title="Products" trail={[{ label: 'Products' }]} tone="ink" devices={[{ key: 'mcb-2p', alt: '' }, { key: 'isolator-2p', alt: '' }]} />
+      <section className="shell pt-8 pb-16 md:pt-12 md:pb-28">
+        <div role="group" aria-label="Filter by category" data-scroller className="filter-row">
           {[undefined, ...categories].map((c) => (
             <button
               key={c?.slug ?? 'all'}
               type="button"
               aria-pressed={category?.slug === c?.slug}
               onClick={() => chooseCategory(c?.slug)}
-              className="min-h-11 rounded-sm border border-steel/60 px-4 py-2 text-base leading-tight hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+              className="filter group"
             >
+              <SwitchSymbol kind={c ? deviceKind(c.image.key) : 'mcb'} state={category?.slug === c?.slug ? 'closed' : 'auto'} className="h-9 w-auto" />
               {c?.name ?? 'All products'}
             </button>
           ))}
@@ -51,8 +54,9 @@ export const Products = () => {
         {results.length ? (
           <ProductGrid products={results} eagerCount={4} />
         ) : (
-          <div className="border-t border-line py-14">
-            <p className="text-2xl font-semibold">No products match</p>
+          <div className="border-t-2 border-ink py-14">
+            <SwitchSymbol kind="mcb" state="open" className="mb-6 h-28 w-auto text-green" />
+            <p className="title font-semibold">No products match</p>
             <p className="mt-2">Try a shorter term such as “RCCB” or “isolator”, or go back to the full list.</p>
             <Button className="mt-6" onClick={() => setParams({})}>Show all products</Button>
           </div>

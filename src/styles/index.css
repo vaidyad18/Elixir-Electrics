@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
+@import './motion.css';
+@import './sections.css';
 
 /*
   Colours come from the product: switchboard greys (RAL 7035 light grey, RAL 7016 anthracite),
@@ -25,6 +27,12 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --breakpoint-xs: 26rem;
+  /* Motion: "out" for anything arriving, "snap" for contacts and clips, which pass centre and settle. */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.36, 0.5, 1);
+  --t-fast: 180ms;
+  --t-mid: 340ms;
+  --t-slow: 760ms;
 }
 
 @layer base {
@@ -37,7 +45,7 @@
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-lime-light); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
   }
 }
 
@@ -48,7 +56,17 @@
 @utility lead { font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem); line-height: 1.5; }
 /* Narrow cut for ratings and labels, like the print on the units. */
 @utility rating { font-stretch: 80%; font-variant-numeric: tabular-nums; }
-@utility text-link { color: var(--link, var(--color-green)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; &:hover { text-decoration-thickness: 2px; } }
+/* The underline is redrawn from the left on hover. */
+@utility text-link {
+  color: var(--link, var(--color-green));
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.12em) / 100% 1px no-repeat;
+  &:hover { animation: underline-draw var(--t-mid) var(--ease-out); }
+}
+/* One module, 18 mm, is the width of one pole. The hairlines behind devices use that pitch. */
+@utility modules {
+  background-image: repeating-linear-gradient(90deg, var(--hairline, rgb(41 49 51 / 0.09)) 0 1px, transparent 1px var(--module, 5.75rem));
+  background-position: center top;
+}
 
 @layer components {
   /* 35 mm DIN rail, drawn to the same scale as the devices in front of it. */
@@ -65,16 +83,14 @@
 
   .field { @apply block w-full rounded-sm border border-steel/60 bg-white px-3.5 py-2.5 text-base text-ink; }
   input.field, select.field { min-height: 3rem; }
+  .field { transition: border-color var(--t-fast), box-shadow var(--t-mid) var(--ease-out); }
   .field:hover { @apply border-ink; }
+  .field:focus-visible { outline: none; @apply border-ink; box-shadow: inset 0 -3px 0 var(--color-green), 0 0 0 3px var(--color-lime); }
   .field[aria-invalid='true'] { @apply border-danger; box-shadow: 0 0 0 1px var(--color-danger); }
 
   dialog.enquiry { margin: auto; max-height: min(92dvh, 56rem); }
-  dialog.enquiry::backdrop { background: rgb(30 37 39 / 0.72); }
   @media (width < 40rem) { dialog.enquiry { margin: auto 0 0; max-width: 100%; width: 100%; } }
 }
-
-@keyframes clip-on { from { transform: translateY(-14px); opacity: 0; } }
-.clip-on { animation: clip-on 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
 
 @media print { header nav, .no-print { display: none !important; } }
 
@@ -82,4 +98,25 @@
   .on-dark { --link: var(--color-lime-light); --error: #ffb9ae; }
   .form-error { color: var(--error, var(--color-danger)); }
   .on-dark .field { @apply border-white; }
+
+  .btn {
+    @apply relative isolate inline-flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-sm px-6 py-3 text-base leading-tight font-semibold disabled:cursor-wait;
+    transition: color var(--t-mid) var(--ease-out), border-color var(--t-mid), transform var(--t-fast);
+  }
+  /* The hover colour travels across the button from the left. */
+  .btn::before {
+    content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--wipe, var(--color-ink));
+    transform: translateX(-102%); transition: transform var(--t-mid) var(--ease-out);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { @apply bg-lime text-ink-deep; }
+  .btn-outline { border: 1px solid currentColor; }
+  .btn-ink { @apply bg-ink-deep text-white; --wipe: var(--color-white); }
+  .on-dark .btn { --wipe: var(--color-white); }
+  @media (hover: hover) {
+    .btn:not(:disabled):hover { color: var(--color-white); }
+    .on-dark .btn:not(:disabled):hover { color: var(--color-ink-deep); }
+    .btn.btn-ink:not(:disabled):hover { color: var(--color-ink-deep); }
+    .btn:not(:disabled):hover::before { transform: none; }
+  }
 }

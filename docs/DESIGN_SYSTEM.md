@@ -19,3 +19,16 @@
 **Motion.** Devices drop onto the rail when the visitor changes range. Nothing moves on its own, and reduced-motion settings are respected.
 
 Tokens are defined in `src/styles/index.css`.
+
+## Second edition: the single-line diagram
+
+This section takes precedence over anything above that it contradicts.
+
+- **Symbols.** `SwitchSymbol` draws the circuit breaker, isolator, residual current device and changeover as they appear
+  on a wiring diagram. An open contact means "not chosen" or "not connected"; a closed one means "chosen" or "sent".
+- **Grounds.** Ink, lime, panel grey and white alternate at full width. Lime is used as a whole surface, not as an accent line.
+- **Scale.** Range names, the founding year, capacity and phone numbers are set at window width. `display-xl`, `display-lg`,
+  `figure-xl`, `figure-lg` and `phone-xl` hold those sizes.
+- **Module hairlines.** `modules` repeats one vertical line per pole width behind devices.
+- **Motion.** Tokens, patterns and rules are in `MOTION_DESIGN_QA.md`.
+- Compositions are in `src/styles/sections.css`, motion in `src/styles/motion.css`.

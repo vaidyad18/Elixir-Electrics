@@ -1,0 +1,192 @@
+/*
+  Motion for the whole site. See docs/MOTION_DESIGN_QA.md.
+  Only transform, opacity and clip-path are animated. Scroll-linked effects use CSS scroll timelines, so no
+  scroll listeners run; browsers without them show the finished state.
+*/
+
+/* ---------- Keyframes ---------- */
+@keyframes rise-in { from { transform: translateY(1.75rem); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes word-in { from { transform: translateY(112%); } }
+@keyframes underline-draw { from { background-size: 0 1px; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes clip-on { from { transform: translateY(-3.5rem); opacity: 0; } 60% { opacity: 1; } }
+@keyframes clip-off { to { transform: translateY(-2.5rem); opacity: 0; } }
+@keyframes title-up { from { transform: translateY(105%); } }
+@keyframes title-away { to { transform: translateY(-190%); } }
+@keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes error-in { from { transform: translateX(-0.5rem); opacity: 0; } }
+@keyframes tick-in { from { stroke-dashoffset: 1; } }
+@keyframes pending { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* ---------- Reveals on scroll (state set by useReveal) ---------- */
+@layer components {
+  [data-reveal='in'].r-rise, [data-reveal='in'].r-stagger > * {
+    transition: transform var(--t-slow) var(--ease-out), opacity var(--t-slow) var(--ease-out);
+    transition-delay: var(--delay, 0ms);
+  }
+  [data-reveal='wait'].r-rise, [data-reveal='wait'].r-stagger > * { transform: translateY(1.75rem); opacity: 0; }
+  [data-reveal='in'].r-stagger > :nth-child(2) { transition-delay: 70ms; }
+  [data-reveal='in'].r-stagger > :nth-child(3) { transition-delay: 140ms; }
+  [data-reveal='in'].r-stagger > :nth-child(4) { transition-delay: 210ms; }
+  [data-reveal='in'].r-stagger > :nth-child(5) { transition-delay: 280ms; }
+  [data-reveal='in'].r-stagger > :nth-child(6) { transition-delay: 350ms; }
+  [data-reveal='in'].r-stagger > :nth-child(n + 7) { transition-delay: 420ms; }
+
+  .r-wipe > * { clip-path: inset(0); }
+  [data-reveal='in'].r-wipe > * { transition: clip-path 900ms var(--ease-out) var(--delay, 0ms); }
+  [data-reveal='wait'].r-wipe > * { clip-path: inset(0 100% 0 0); }
+
+  /* Line drawings: every path has pathLength 1. */
+  .r-trace .trace { stroke-dasharray: 1; }
+  [data-reveal='in'].r-trace .trace { transition: stroke-dashoffset 900ms var(--ease-out) calc(var(--i, 0) * 90ms); }
+  [data-reveal='wait'].r-trace .trace { stroke-dashoffset: 1; }
+  .trace-x { transform-origin: left; }
+  [data-reveal='in'].r-trace .trace-x { transition: transform 1000ms var(--ease-out); }
+  [data-reveal='wait'].r-trace .trace-x { transform: scaleX(0); }
+  .trace-y { transform-origin: top; }
+  [data-reveal='in'].r-trace .trace-y { transition: transform 420ms var(--ease-out) calc(350ms + var(--i, 0) * 110ms); }
+  [data-reveal='wait'].r-trace .trace-y { transform: scaleY(0); }
+  [data-reveal='in'].r-trace .trace-fade { transition: opacity 500ms calc(500ms + var(--i, 0) * 110ms); }
+  [data-reveal='wait'].r-trace .trace-fade { opacity: 0; }
+
+  /* Headings: words rise out of a mask. The mask leaves room for descenders. */
+  .split-word { display: inline-block; clip-path: inset(-0.1em -0.1em -0.18em -0.1em); }
+  .split-word > span { display: inline-block; }
+  .split[data-reveal='in'] .split-word > span { transition: transform 800ms var(--ease-out) calc(var(--i) * 45ms); }
+  .split[data-reveal='wait'] .split-word > span { transform: translateY(125%); }
+  .split-load .split-word > span { animation: word-in 800ms var(--ease-out) calc(var(--i) * 40ms) backwards; }
+
+  /* Meter digits. The column is generated content, so the page text holds only the real figure. */
+  .meter { display: inline-flex; vertical-align: top; line-height: 1; }
+  .meter-digit { position: relative; width: 1ch; height: 1em; overflow: clip; }
+  .meter-digit::before {
+    content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9'; white-space: pre; position: absolute; inset-inline: 0; top: 0; text-align: center;
+    transform: translateY(calc(var(--d) * -1em));
+  }
+  .meter[data-reveal='in'] .meter-digit::before { transition: transform 1400ms var(--ease-out) calc(var(--i) * 70ms); }
+  .meter[data-reveal='wait'] .meter-digit::before { transform: none; }
+
+  .on-load { animation: rise-in var(--t-slow) var(--ease-out) var(--delay, 0ms) backwards; }
+
+  /* ---------- Switch symbols ---------- */
+  .switch-arm { transform-origin: 24px 64px; transform: rotate(-27deg); transition: transform var(--t-mid) var(--ease-snap); }
+  .switch-arm-two-way { transform: rotate(-22deg); }
+  .switch-closed .switch-arm, .group:focus-within .switch-auto .switch-arm { transform: none; }
+  .switch-closed .switch-arm-two-way, .group:focus-within .switch-auto .switch-arm-two-way { transform: rotate(22deg); }
+  @media (hover: hover) {
+    .group:hover .switch-auto .switch-arm { transform: none; }
+    .group:hover .switch-auto .switch-arm-two-way { transform: rotate(22deg); }
+  }
+
+  /* ---------- Arrows ---------- */
+  .travel-arrow { position: relative; display: inline-block; overflow: clip; flex: none; }
+  .travel-arrow > svg { width: 100%; height: 100%; display: block; transition: transform var(--t-mid) var(--ease-out); }
+  .travel-arrow > :last-child { position: absolute; inset: 0; transform: translateX(-110%); }
+  @media (hover: hover) {
+    :is(.btn, .group):hover .travel-arrow > :first-child { transform: translateX(110%); }
+    :is(.btn, .group):hover .travel-arrow > :last-child { transform: none; }
+  }
+
+  /* ---------- Overlays ---------- */
+  .menu-panel:not([hidden]) { animation: menu-in var(--t-mid) var(--ease-out); }
+  .menu-panel:not([hidden]) .menu-item { animation: rise-in 420ms var(--ease-out) backwards; animation-delay: calc(60ms + var(--i, 0) * 60ms); }
+
+  dialog { opacity: 0; transition: opacity 200ms, transform 200ms, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  dialog::backdrop { background: rgb(30 37 39 / 0); transition: background-color 200ms, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  dialog[open] { opacity: 1; transform: none; transition-duration: var(--t-mid); transition-timing-function: var(--ease-out); }
+  dialog[open]::backdrop { background: rgb(30 37 39 / 0.76); }
+  dialog.enquiry { transform: translateY(1.5rem); }
+  dialog.enquiry[open] { transform: none; }
+  dialog.drawer { transform: translateX(100%); opacity: 1; }
+  dialog.drawer[open] { transform: none; }
+  dialog.lightbox { transform: scale(0.96); }
+  dialog.lightbox[open] { transform: none; }
+  @starting-style {
+    dialog[open] { opacity: 0; }
+    dialog[open]::backdrop { background: rgb(30 37 39 / 0); }
+    dialog.enquiry[open] { transform: translateY(1.5rem); }
+    dialog.drawer[open] { transform: translateX(100%); opacity: 1; }
+    dialog.lightbox[open] { transform: scale(0.96); }
+  }
+
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height var(--t-mid) var(--ease-out), content-visibility var(--t-mid) allow-discrete; }
+  details[open]::details-content { height: auto; }
+  details[open] > summary > svg { transform: rotate(180deg); }
+  summary > svg { transition: transform var(--t-mid) var(--ease-out); }
+
+  /* ---------- Navigation ---------- */
+  .nav-item { position: relative; }
+  .nav-item::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: var(--color-lime);
+    transform: scaleX(0); transform-origin: right; transition: transform var(--t-mid) var(--ease-out);
+  }
+  .nav-item:hover::after, .nav-item[aria-current]::after, .nav-item[data-active]::after { transform: none; transform-origin: left; }
+
+  .to-top {
+    position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: calc(4.75rem + env(safe-area-inset-bottom)); z-index: 20;
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+    background: var(--color-ink-deep); color: white; visibility: hidden; opacity: 0; transform: translateY(1rem);
+    transition: transform var(--t-mid) var(--ease-out), opacity var(--t-mid), visibility var(--t-mid);
+  }
+  .to-top[data-shown] { visibility: visible; opacity: 1; transform: none; }
+  .to-top-ring { stroke-dasharray: 1; }
+  @media (width >= 64rem) { .to-top { bottom: 2rem; } }
+
+  /* ---------- Forms ---------- */
+  .form-error { animation: error-in var(--t-mid) var(--ease-out); }
+  .field-tick path { stroke-dasharray: 1; animation: tick-in var(--t-mid) var(--ease-out); }
+  .pending-bar { position: absolute; inset: auto 0 0; height: 4px; overflow: clip; }
+  .pending-bar::before { content: ''; display: block; height: 100%; width: 40%; background: currentColor; animation: pending 1.1s linear infinite; }
+  .result { animation: rise-in var(--t-slow) var(--ease-out); }
+  .result .switch-arm { animation: contact-close 700ms var(--ease-snap) 250ms backwards; }
+  .result-open .switch-arm { animation: none; }
+}
+@keyframes contact-close { from { transform: rotate(-27deg); } }
+
+/* ---------- Page transitions (React ViewTransition) ---------- */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+::view-transition-old(.page-out) { animation: fade-out 140ms ease-in both; }
+::view-transition-new(.page-in) { animation: rise-in 420ms var(--ease-out) 80ms both; }
+::view-transition-group(.device-morph) { animation-duration: 460ms; animation-timing-function: var(--ease-out); z-index: 5; }
+::view-transition-group(.cell-move) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(.cell-out) { animation: fade-out 160ms ease-in both; }
+::view-transition-new(.cell-in) { animation: rise-in 420ms var(--ease-out) 120ms both; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 10; animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* ---------- Scroll-linked, where the browser supports it ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes progress { from { transform: scaleX(0); } to { transform: none; } }
+    @keyframes ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .read-progress { transform-origin: left; animation: progress linear both; animation-timeline: scroll(root); }
+    .to-top-ring { animation: ring linear both; animation-timeline: scroll(root); }
+
+    @keyframes line-travel { from { transform: translateX(6%); } to { transform: translateX(-34%); } }
+    .line-travel { animation: line-travel linear both; animation-timeline: view(); }
+
+    @media (width >= 64rem) {
+      @keyframes drift { from { transform: translateY(var(--drift, 3rem)); } to { transform: translateY(calc(var(--drift, 3rem) * -1)); } }
+      .drift { animation: drift linear both; animation-timeline: view(); }
+      @keyframes swell { from { transform: scale(1.14); } to { transform: scale(1); } }
+      .swell { animation: swell linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    }
+  }
+}
+@supports not (animation-timeline: view()) { .read-progress { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media print {
+  [data-reveal], [data-reveal] * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}

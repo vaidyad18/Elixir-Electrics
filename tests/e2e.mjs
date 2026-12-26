@@ -29,6 +29,7 @@ let passed = 0;
 const check = (ok, name) => { if (ok) passed += 1; else problems.push(name); };
 
 async function open(path, { width = 1440, height = 900, origin = base, ...options } = {}) {
+  options.reducedMotion ??= 'no-preference';
   const context = await browser.newContext({ viewport: { width, height }, ...options });
   const page = await context.newPage();
   await page.route(/google\.com|wa\.me|facebook\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'external' }));
@@ -39,6 +40,9 @@ async function open(path, { width = 1440, height = 900, origin = base, ...option
   const response = await page.goto(origin + path, { waitUntil: 'load' });
   return { page, response, close: () => context.close() };
 }
+
+/** Overlays animate out, so wait for them instead of sampling once. */
+const hidden = (locator) => locator.waitFor({ state: 'hidden', timeout: 3000 }).then(() => true, () => false);
 
 const fillEnquiry = async (scope) => {
   await scope.getByLabel('Full name').fill('Test Buyer');
@@ -56,7 +60,7 @@ const tests = {
     const queue = [...paths, '/missing-page'];
     const worker = async () => {
       for (let path = queue.shift(); path; path = queue.shift()) {
-        const { page, response, close } = await open(path);
+        const { page, response, close } = await open(path, { reducedMotion: 'reduce' });
         check(response.status() === (path === '/missing-page' ? 404 : 200), `${path} status ${response.status()}`);
         const info = await page.evaluate(async () => {
           document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
@@ -96,7 +100,7 @@ const tests = {
           const w = document.documentElement.clientWidth;
           const clipped = [...document.querySelectorAll('h1,h2,h3,a,button,dd,label,li img,.device-row img')].filter((e) => {
             const r = e.getBoundingClientRect();
-            return r.width > 1 && e.checkVisibility() && (r.right > w + 1 || r.left < -1);
+            return r.width > 1 && !e.closest('[data-scroller], [aria-hidden=true]') && e.checkVisibility() && (r.right > w + 1 || r.left < -1);
           }).map((e) => (e.textContent || e.alt).slice(0, 30));
           const squashed = [...document.querySelectorAll('.device-row img')].filter((e) => Math.abs(e.clientWidth / e.clientHeight - e.naturalWidth / e.naturalHeight) > 0.02);
           clipped.push(...squashed.map((e) => `distorted ${e.alt}`));
@@ -129,7 +133,7 @@ const tests = {
     await panel.getByRole('link', { name: 'Isolator Four Pole' }).click();
     await page.waitForURL('**/products/isolator-four-pole');
     await page.getByRole('heading', { level: 1, name: 'Isolator Four Pole' }).waitFor();
-    check(!(await panel.isVisible()), 'menu closes on navigation');
+    check(await hidden(panel), 'menu closes on navigation');
     check((await page.title()).startsWith('Isolator Four Pole') && (await page.locator('link[rel=canonical]').getAttribute('href')).endsWith('/products/isolator-four-pole'), 'head updates on navigation');
     for (const [label, path] of [['Home', '/'], ['About us', '/about'], ['Price list', '/price-list'], ['Distributorship', '/distributorship'], ['Contact us', '/contact']]) {
       await nav.getByRole('link', { name: label }).click();
@@ -156,7 +160,7 @@ const tests = {
     await drawer.getByText('Products', { exact: true }).click();
     await drawer.getByRole('link', { name: 'Modular MCB' }).click();
     await page.waitForURL('**/categories/modular-mcb');
-    check(!(await drawer.isVisible()), 'drawer closes on navigation');
+    check(await hidden(drawer), 'drawer closes on navigation');
     const bar = page.getByRole('group', { name: 'Quick contact' });
     check((await bar.getByRole('link', { name: 'Call' }).getAttribute('href')) === 'tel:+919891662570', 'call link');
     await bar.getByRole('button', { name: 'Enquire' }).click();
@@ -204,13 +208,86 @@ const tests = {
       const href = await dialog.getByRole('link', { name: 'Send on WhatsApp' }).getAttribute('href');
       check(new URL(href).searchParams.get('text').includes(`Product: ${name}`), `${path} WhatsApp message`);
       await page.keyboard.press('Escape');
-      check(!(await dialog.isVisible()), `${path} dialog closes`);
+      check(await hidden(dialog), `${path} dialog closes`);
       await close();
     }
     const { page, close } = await open('/products/electric-mcb-changeover');
     await page.getByRole('button', { name: /Show photograph.*two pole/ }).click();
     check((await page.locator('main dl').filter({ hasText: 'Marked rating' }).textContent()).includes('63 A'), 'gallery updates markings');
     await close();
+  },
+
+  async 'gallery, lightbox and price list picker'() {
+    const { page, close } = await open('/products/electric-mcb-changeover');
+    await page.getByRole('button', { name: 'Enlarge photograph' }).click();
+    const box = page.getByRole('dialog', { name: /Enlarged photograph/ });
+    check(await box.isVisible(), 'lightbox opens');
+    await page.keyboard.press('ArrowRight');
+    check(await box.getByText('two pole').waitFor({ timeout: 3000 }).then(() => true, () => false), 'arrow key changes the enlarged photograph');
+    await page.keyboard.press('Escape');
+    check(await hidden(box), 'lightbox closes');
+    await page.goto(`${base}/price-list`);
+    const product = page.locator('main form').getByLabel('Product', { exact: true });
+    await page.getByRole('button', { name: 'Isolator Four Pole' }).click();
+    await page.getByRole('button', { name: 'MCB Single Modular Pole' }).click();
+    check((await product.inputValue()) === 'Isolator Four Pole, MCB Single Modular Pole', 'picker fills in the product field');
+    await page.getByRole('button', { name: 'Isolator Four Pole' }).click();
+    check((await product.inputValue()) === 'MCB Single Modular Pole', 'picker removes a product');
+    await close();
+  },
+
+  async 'product rail'() {
+    const { page, close } = await open('/');
+    const next = page.getByRole('button', { name: 'Next products' });
+    await next.scrollIntoViewIfNeeded();
+    const x = () => page.locator('[data-scroller]').evaluate((e) => e.scrollLeft);
+    await next.click();
+    await page.waitForTimeout(700);
+    check((await x()) > 200, 'next button moves the rail');
+    for (let i = 0; i < 8 && await next.isEnabled(); i += 1) { await next.click(); await page.waitForTimeout(500); }
+    check(await next.isDisabled(), 'next is disabled at the end');
+    await close();
+  },
+
+  async 'reveals finish, nothing stays hidden, no layout shift'() {
+    for (const [width, height] of [[1440, 900], [390, 844]]) {
+      const { page, close } = await open('/', { width, height });
+      await page.evaluate(() => {
+        window.shift = 0;
+        new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true });
+      });
+      for (const path of ['/', '/about', '/categories', '/products', '/products/mcb-modular-double-pole', '/distributorship', '/price-list', '/contact']) {
+        if (path !== '/') {
+          await page.evaluate((p) => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')); }, path);
+          await page.waitForTimeout(700);
+        }
+        const steps = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight / 500));
+        const before = await page.evaluate(() => window.shift);
+        for (let i = 0; i <= steps; i += 1) { await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), i * 500); await page.waitForTimeout(35); }
+        await page.waitForTimeout(300);
+        const state = await page.evaluate(() => ({
+          waiting: [...document.querySelectorAll('[data-reveal=wait]')].filter((e) => e.checkVisibility()).map((e) => e.textContent.slice(0, 30)),
+          shift: window.shift,
+        }));
+        check(!state.waiting.length, `${path} at ${width}px left hidden: ${state.waiting}`);
+        check(state.shift - before < 0.05, `${path} at ${width}px shifts ${state.shift - before}`);
+      }
+      await close();
+    }
+  },
+
+  async 'reduced motion and no JavaScript'() {
+    const calm = await open('/', { reducedMotion: 'reduce' });
+    check((await calm.page.locator('[data-reveal]').count()) === 0, 'reduced motion leaves reveals off');
+    const quiet = await calm.page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'), null, { timeout: 2000 }).then(() => true, () => false);
+    check(quiet, 'reduced motion runs no animations');
+    await calm.close();
+    for (const path of ['/', '/about', '/products']) {
+      const plain = await open(path, { javaScriptEnabled: false });
+      const html = await plain.page.content();
+      check(!html.includes('data-reveal'), `${path} hides nothing without JavaScript`);
+      await plain.close();
+    }
   },
 
   async 'every form posts to a configured endpoint'() {

@@ -4,10 +4,19 @@ import {
   forms, handoffLinks, isEndpointConfigured, submitEnquiry, validate,
   type FieldConfig, type FormErrors, type FormKind, type FormValues,
 } from '../../lib/enquiry';
+import type { Product } from '../../types';
 import { Button, ButtonAnchor } from '../common/Button';
+import { SwitchSymbol } from '../common/SwitchSymbol';
+import { ProductPicker } from '../products/ProductPicker';
 import { Field } from './Field';
 
-interface Props { kind: FormKind; submitLabel: string; initialValues?: FormValues }
+interface Props {
+  kind: FormKind;
+  submitLabel: string;
+  initialValues?: FormValues;
+  /** Offers these products as buttons that fill in the product field. */
+  picker?: readonly Product[];
+}
 
 type Status = 'editing' | 'sending' | 'sent' | 'handoff' | 'failed';
 
@@ -16,7 +25,7 @@ type Status = 'editing' | 'sending' | 'sent' | 'handoff' | 'failed';
  * With an endpoint configured it posts the enquiry and confirms only after the server accepts it.
  * Without one, or if posting fails, it offers the completed message through WhatsApp or email.
  */
-export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) => {
+export const EnquiryForm = ({ kind, submitLabel, initialValues = {}, picker }: Props) => {
   const fields: FieldConfig[] = forms[kind];
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -24,6 +33,8 @@ export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) =>
   const [values, setValues] = useState<FormValues>(initialValues);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
+  /** Fields the visitor has left at least once. */
+  const [visited, setVisited] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>('editing');
 
   useEffect(() => {
@@ -57,10 +68,18 @@ export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) =>
     setErrors((prev) => ({ ...prev, [field.name]: undefined }));
   };
 
+  /** Checks a field when the visitor leaves it, but does not complain about fields still empty. */
+  const leave = (field: FieldConfig) => {
+    if (!values[field.name]?.trim()) return;
+    setVisited((v) => ({ ...v, [field.name]: true }));
+    setErrors((prev) => ({ ...prev, [field.name]: validate([field], values, file)[field.name] }));
+  };
+
   if (status === 'sent') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-l-4 border-lime py-2 pl-5 outline-none">
-        <p className="text-xl font-semibold">Enquiry sent</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="result outline-none">
+        <SwitchSymbol kind="mcb" state="closed" className="mb-4 h-24 w-auto text-(--link,var(--color-green))" />
+        <p className="text-2xl font-semibold">Enquiry sent</p>
         <p className="mt-2">We have received your message. For anything urgent, call {company.phones[0].display}.</p>
         <Button variant="outline" className="mt-5" onClick={() => { setValues(initialValues); setFile(null); setStatus('editing'); }}>
           Send another enquiry
@@ -79,8 +98,9 @@ export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) =>
 
   if (status === 'handoff') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-l-4 border-lime py-2 pl-5 outline-none">
-        <p className="text-xl font-semibold">Your message is ready, not sent yet</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="result result-open outline-none">
+        <SwitchSymbol kind="mcb" state="open" className="mb-4 h-24 w-auto text-(--link,var(--color-green))" />
+        <p className="text-2xl font-semibold">Your message is ready, not sent yet</p>
         <p className="mt-2">
           Choose how to send it. Your details are already filled in, so you only need to press send.
           {file && ` Attach ${file.name} before you do.`}
@@ -100,6 +120,9 @@ export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) =>
           {handoffActions}
         </div>
       )}
+      {picker && (
+        <ProductPicker products={picker} value={values.product ?? ''} onChange={(product) => edit(fields[0]!, product)} />
+      )}
       {fields.map((f) => (
         <Field
           key={f.name}
@@ -107,13 +130,16 @@ export const EnquiryForm = ({ kind, submitLabel, initialValues = {} }: Props) =>
           id={`${id}-${f.name}`}
           value={values[f.name] ?? ''}
           error={errors[f.name]}
+          valid={!!visited[f.name] && !errors[f.name] && !!values[f.name]?.trim()}
+          onBlur={() => leave(f)}
           onChange={(v) => edit(f, v)}
           onFile={(chosen) => { setFile(chosen); setErrors((prev) => ({ ...prev, [f.name]: undefined })); }}
         />
       ))}
       <div className="pt-1 sm:col-span-2">
-        <Button type="submit" disabled={status === 'sending'} className="w-full sm:w-auto">
+        <Button type="submit" arrow={status !== 'sending'} disabled={status === 'sending'} className="w-full sm:w-auto">
           {status === 'sending' ? 'Sending…' : submitLabel}
+          {status === 'sending' && <span aria-hidden="true" className="pending-bar" />}
         </Button>
       </div>
     </form>
