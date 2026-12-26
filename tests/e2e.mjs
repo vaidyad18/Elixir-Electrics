@@ -128,18 +128,23 @@ const tests = {
     await trigger.click();
     await panel.getByRole('link', { name: 'Isolator Four Pole' }).click();
     await page.waitForURL('**/products/isolator-four-pole');
+    await page.getByRole('heading', { level: 1, name: 'Isolator Four Pole' }).waitFor();
     check(!(await panel.isVisible()), 'menu closes on navigation');
     check((await page.title()).startsWith('Isolator Four Pole') && (await page.locator('link[rel=canonical]').getAttribute('href')).endsWith('/products/isolator-four-pole'), 'head updates on navigation');
     for (const [label, path] of [['Home', '/'], ['About us', '/about'], ['Price list', '/price-list'], ['Distributorship', '/distributorship'], ['Contact us', '/contact']]) {
       await nav.getByRole('link', { name: label }).click();
       await page.waitForURL(base + path);
-      check((await nav.locator('[aria-current=page]').textContent()) === label, `active state for ${label}`);
+      // The address changes just before React commits the new page, so wait for the state itself.
+      const active = nav.locator('[aria-current=page]');
+      const settled = await active.filter({ hasText: label }).waitFor({ timeout: 3000 }).then(() => true, () => false);
+      check(settled && (await active.count()) === 1, `active state for ${label}`);
     }
     await page.getByRole('button', { name: 'Search products' }).click();
     await page.keyboard.type('rccb');
     await page.keyboard.press('Enter');
     await page.waitForURL('**/products?q=rccb');
-    check((await page.locator('main').getByRole('status').textContent()).startsWith('2 products'), 'search finds two RCCBs');
+    const found = await page.getByText('2 products matching').waitFor({ timeout: 3000 }).then(() => true, () => false);
+    check(found, 'search finds two RCCBs');
     await close();
   },
 
