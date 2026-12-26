@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+/*
+  Colours come from the product: switchboard greys (RAL 7035 light grey, RAL 7016 anthracite),
+  the V-Safe logo green, and the dark green printed on every unit.
+  One typeface at three widths: wide for headings, normal for text, narrow for ratings.
+*/
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f5f6f3;
+  --color-panel: #e2e5e0;
+  --color-panel-deep: #cbd0cc;
+  --color-ink: #293133;
+  --color-ink-deep: #1e2527;
+  --color-steel: #535e61;
+  --color-line: #c3c9c4;
+  --color-lime: #97c11f;
+  --color-lime-light: #abd437;
+  --color-green: #2c6413;
+  --color-danger: #a92a1c;
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-stretch: 114%; font-weight: 620; letter-spacing: -0.018em; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-lime-light); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility shell { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+@utility display { font-size: clamp(2.25rem, 1.35rem + 3.5vw, 4.25rem); line-height: 1.04; letter-spacing: -0.028em; }
+@utility display-hero { font-size: clamp(2.125rem, 1.3rem + 2.7vw, 3.375rem); line-height: 1.06; letter-spacing: -0.028em; }
+@utility title { font-size: clamp(1.75rem, 1.3rem + 1.75vw, 2.875rem); }
+@utility lead { font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem); line-height: 1.5; }
+/* Narrow cut for ratings and labels, like the print on the units. */
+@utility rating { font-stretch: 80%; font-variant-numeric: tabular-nums; }
+@utility text-link { color: var(--link, var(--color-green)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; &:hover { text-decoration-thickness: 2px; } }
+
+@layer components {
+  /* 35 mm DIN rail, drawn to the same scale as the devices in front of it. */
+  .rail {
+    position: absolute; inset-inline: 0; pointer-events: none;
+    height: var(--rail, 30%); top: calc(50% - var(--rail, 30%) / 2);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='20'%3E%3Crect x='14' y='3' width='44' height='14' rx='7' fill='%238d9794'/%3E%3Crect x='14' y='5' width='44' height='12' rx='6' fill='%23a9b2af'/%3E%3C/svg%3E") center / 72px 20px repeat-x,
+      linear-gradient(#f7f8f7 0 3%, #d3d8d6 3% 17%, #99a3a0 17% 20%, #bec6c3 20% 80%, #dfe3e1 80% 83%, #c9cfcd 83% 97%, #929c99 97%);
+  }
+  /* Device height at which the 1, 2, 3 and 4 pole units fit side by side at one scale. */
+  .device-row { --device: min(16rem, calc((100vw - 4.25rem) / 2.95)); }
+  .on-dark .rail { opacity: 0.55; }
+
+  .field { @apply block w-full rounded-sm border border-steel/60 bg-white px-3.5 py-2.5 text-base text-ink; }
+  input.field, select.field { min-height: 3rem; }
+  .field:hover { @apply border-ink; }
+  .field[aria-invalid='true'] { @apply border-danger; box-shadow: 0 0 0 1px var(--color-danger); }
+
+  dialog.enquiry { margin: auto; max-height: min(92dvh, 56rem); }
+  dialog.enquiry::backdrop { background: rgb(30 37 39 / 0.72); }
+  @media (width < 40rem) { dialog.enquiry { margin: auto 0 0; max-width: 100%; width: 100%; } }
+}
+
+@keyframes clip-on { from { transform: translateY(-14px); opacity: 0; } }
+.clip-on { animation: clip-on 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+
+@media print { header nav, .no-print { display: none !important; } }
+
+@layer components {
+  .on-dark { --link: var(--color-lime-light); --error: #ffb9ae; }
+  .form-error { color: var(--error, var(--color-danger)); }
+  .on-dark .field { @apply border-white; }
+}

@@ -1,0 +1,154 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/categories.php",
+      "destination": "/categories",
+      "permanent": true
+    },
+    {
+      "source": "/category/url-key",
+      "destination": "/categories",
+      "permanent": true
+    },
+    {
+      "source": "/category/categories.php",
+      "destination": "/categories",
+      "permanent": true
+    },
+    {
+      "source": "/product/categories.php",
+      "destination": "/categories",
+      "permanent": true
+    },
+    {
+      "source": "/category-details.php",
+      "destination": "/categories",
+      "permanent": true
+    },
+    {
+      "source": "/category/double-pole-enlosure-with-mcb",
+      "destination": "/categories/double-pole-enclosure-with-mcb",
+      "permanent": true
+    },
+    {
+      "source": "/category/electrical-circuit-breaker",
+      "destination": "/categories/electrical-circuit-breaker",
+      "permanent": true
+    },
+    {
+      "source": "/category/isolator-2p",
+      "destination": "/categories/isolator",
+      "permanent": true
+    },
+    {
+      "source": "/category/mcb-changeover-switch",
+      "destination": "/categories/mcb-changeover-switch",
+      "permanent": true
+    },
+    {
+      "source": "/product.php",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product/index.php",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product/index.html",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/shop-cart.html",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/product/electric-mcb-changeover",
+      "destination": "/products/electric-mcb-changeover",
+      "permanent": true
+    },
+    {
+      "source": "/product/63a-automaticfour-pole-rccb",
+      "destination": "/products/63a-automatic-four-pole-rccb",
+      "permanent": true
+    },
+    {
+      "source": "/product/residual-current-circuit-breaker--rccb-",
+      "destination": "/products/residual-current-circuit-breaker-rccb",
+      "permanent": true
+    },
+    {
+      "source": "/product/vsafe-double-pole-miniature-circuit-breaker",
+      "destination": "/products/vsafe-four-pole-miniature-circuit-breaker",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcb-changeover-switch",
+      "destination": "/products/mcb-modular-double-pole",
+      "permanent": true
+    },
+    {
+      "source": "/product/double-pole-enlosure-with-mcb",
+      "destination": "/products/double-pole-enclosure-with-mcb",
+      "permanent": true
+    },
+    {
+      "source": "/product/mcbsinglrpole",
+      "destination": "/products/mcb-single-modular-pole",
+      "permanent": true
+    },
+    {
+      "source": "/product/isolatorfourpole",
+      "destination": "/products/isolator-four-pole",
+      "permanent": true
+    },
+    {
+      "source": "/distributor.php",
+      "destination": "/distributorship",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us.php",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
