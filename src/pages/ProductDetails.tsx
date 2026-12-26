@@ -33,7 +33,7 @@ const ProductView = ({ product }: { product: Product }) => {
         </div>
         <div className="px-[clamp(1.25rem,4vw,3.5rem)] pt-6 pb-16 lg:pr-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-86rem)/2+3.5rem))] lg:pb-24">
           <Breadcrumbs trail={[{ label: 'Products', to: paths.products }, { label: product.name }]} />
-          <SplitHeading as="h1" onLoad className="mt-8 text-[clamp(2.125rem,1.2rem+2.9vw,3.75rem)] leading-[1.03] lg:mt-16">{product.name}</SplitHeading>
+          <SplitHeading as="h1" onLoad className="mt-8 text-[clamp(1.875rem,1.2rem+2vw,3rem)] leading-[1.03] lg:mt-16">{product.name}</SplitHeading>
           <div className="on-load" style={{ '--delay': '200ms' } as CSSProperties}>
             <h2 className="mt-8 text-lg">Description</h2>
             <p className="lead mt-1.5">{product.description}</p>

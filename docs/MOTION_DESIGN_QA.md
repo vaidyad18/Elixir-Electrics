@@ -23,7 +23,7 @@ listed under Limits. There are no scroll listeners.
 | OEM diagram | Busbar draws, then each feeder drops from it |
 | Capacity | Digits roll like a meter register; MCB poles travel along the rail as the page scrolls |
 | Home categories | The stage changes device with the pointed or focused row |
-| Product rail | Native horizontal scrolling with snap points and two buttons that disable at the ends |
+| Product rail | Runs edge to edge. Native scrolling with snap points and a button on each side; the buttons wrap round at the ends |
 | Product cards | Lime rises behind the device, the device lifts, arrow travels, contact closes |
 | Catalogue filter | Remaining products travel to their new place; others fade; new ones rise |
 | Product page | Device stays in view while information scrolls (desktop); photographs clip on; ratings arrive row by row; enlarged view with arrow keys |
@@ -56,7 +56,7 @@ Production build, Chromium. Run with `npm test` and `npm run test:e2e`.
 | --- | --- |
 | Type check, lint, build | Pass |
 | Unit and form tests | 17 of 17 |
-| Browser suite: every route, links, forms, filters, menus, axe on every page, overflow at seven widths | 2,458 checks, 0 failed |
+| Browser suite: every route, links, forms, filters, menus, axe on every page, overflow at seven widths | 2,470 checks, 0 failed |
 | New: gallery and lightbox, price list picker, product rail | Pass |
 | New: nothing stays hidden after scrolling 8 routes at 1440 and 390 px; layout shift under 0.05 on each | Pass |
 | New: reduced motion runs no animation; nothing hidden without JavaScript | Pass |
@@ -66,7 +66,7 @@ Production build, Chromium. Run with `npm test` and `npm run test:e2e`.
 ### Found and fixed while testing
 
 - A fast scroll could jump past an element without revealing it. The observer now covers everything above the window.
-- Back to top stayed visible after a jump to the top.
+- Back to top stayed visible after a jump to the top. It also did not scroll: its target was the skip link, which took focus instead. Both controls are now clicked in the browser suite.
 - The rail ran behind text on category bands.
 - Catalogue filters wrapped over six rows on phones; they are now one swipeable row.
 

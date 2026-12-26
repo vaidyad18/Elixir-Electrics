@@ -238,15 +238,38 @@ const tests = {
 
   async 'product rail'() {
     const { page, close } = await open('/');
+    const rail = page.locator('.product-rail');
     const next = page.getByRole('button', { name: 'Next products' });
+    const previous = page.getByRole('button', { name: 'Previous products' });
     await next.scrollIntoViewIfNeeded();
-    const x = () => page.locator('[data-scroller]').evaluate((e) => e.scrollLeft);
+    const box = await rail.boundingBox();
+    check(box.x === 0 && box.width === 1440, 'rail runs edge to edge');
+    check((await previous.boundingBox()).x < 100 && (await next.boundingBox()).x > 1300, 'one button on each side');
+    const reaches = (test, arg) => page.waitForFunction(test, arg, { timeout: 4000 }).then(() => true, () => false);
     await next.click();
-    await page.waitForTimeout(700);
-    check((await x()) > 200, 'next button moves the rail');
-    for (let i = 0; i < 8 && await next.isEnabled(); i += 1) { await next.click(); await page.waitForTimeout(500); }
-    check(await next.isDisabled(), 'next is disabled at the end');
+    check(await reaches(() => document.querySelector('.product-rail').scrollLeft === 360), 'next moves one product');
+    await previous.click();
+    check(await reaches(() => document.querySelector('.product-rail').scrollLeft === 0), 'previous moves back');
+    await previous.click();
+    check(await reaches(() => { const r = document.querySelector('.product-rail'); return r.scrollLeft >= r.scrollWidth - r.clientWidth - 1; }), 'previous wraps to the last product');
+    await next.click();
+    check(await reaches(() => document.querySelector('.product-rail').scrollLeft === 0), 'next wraps to the first product');
     await close();
+  },
+
+  async 'back to top'() {
+    for (const [width, height] of [[1440, 900], [390, 844]]) {
+      for (const selector of ['.to-top', 'footer a[href="#top"]']) {
+        const { page, close } = await open('/about', { width, height });
+        for (const attempt of ['first', 'second']) {
+          await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+          await page.locator(selector).click();
+          const arrived = await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 4000 }).then(() => true, () => false);
+          check(arrived, `${selector} returns to the top at ${width}px, ${attempt} click`);
+        }
+        await close();
+      }
+    }
   },
 
   async 'reveals finish, nothing stays hidden, no layout shift'() {

@@ -30,7 +30,7 @@ export const ManufacturingChapters = () => (
       }
     >
       <h3 className="text-xl">Unit of</h3>
-      <p className="mt-4 text-[1.625rem] leading-snug font-semibold md:text-[2.5rem] md:leading-[1.2]">{facility.manufactures.join(' / ')}</p>
+      <p className="mt-4 text-[1.375rem] leading-snug font-semibold md:text-[2rem] md:leading-[1.25]">{facility.manufactures.join(' / ')}</p>
     </Chapter>
 
     <Chapter
@@ -47,13 +47,13 @@ export const ManufacturingChapters = () => (
             <path className="trace" style={{ '--i': 6 } as CSSProperties} pathLength="1" d="M25 20v260" />
             <path className="trace" style={{ '--i': 7 } as CSSProperties} pathLength="1" d="M12 20h26M12 280h26" />
           </svg>
-          <p className="rating trace-fade -mt-[52%] pb-[36%] pl-[14%] text-center text-[clamp(3.5rem,8.5vw,8rem)] leading-none font-semibold">
+          <p className="rating trace-fade -mt-[52%] pb-[36%] pl-[14%] text-center text-[clamp(2.75rem,5.5vw,5rem)] leading-none font-semibold">
             <MeterNumber value={area.value} /><span className="block text-2xl font-normal">{area.unit}</span>
           </p>
         </Reveal>
       }
     >
-      <p className="text-[1.375rem] leading-snug font-medium md:text-[2rem] md:leading-[1.3]">{facility.paragraphs[0]}</p>
+      <p className="text-[1.1875rem] leading-normal font-medium md:text-[1.5rem] md:leading-[1.45]">{facility.paragraphs[0]}</p>
     </Chapter>
 
     <Chapter
@@ -68,13 +68,13 @@ export const ManufacturingChapters = () => (
             ))}
           </Reveal>
           <p className="mt-4 text-base">Each mark is 10,000 MCB poles a month</p>
-          <p className="rating mt-6 border-t border-ink-deep/40 pt-5 text-[3.5rem] leading-none font-semibold md:text-[5rem]">
+          <p className="rating mt-6 border-t border-ink-deep/40 pt-5 text-[2.75rem] leading-none font-semibold md:text-[3.5rem]">
             <MeterNumber value={manpower.value} /><span className="mt-1 block text-xl font-normal">{manpower.label}</span>
           </p>
         </div>
       }
     >
-      <p className="text-[1.375rem] leading-snug font-medium md:text-[2rem] md:leading-[1.3]">{facility.paragraphs[1]}</p>
+      <p className="text-[1.1875rem] leading-normal font-medium md:text-[1.5rem] md:leading-[1.45]">{facility.paragraphs[1]}</p>
     </Chapter>
 
     <Chapter
@@ -92,7 +92,7 @@ export const ManufacturingChapters = () => (
       }
     >
       <h3 className="text-xl">Engineering disciplines covered</h3>
-      <p className="mt-4 text-[2rem] leading-[1.15] font-semibold md:text-[3.25rem]">{facility.disciplines.join(', ')} and others</p>
+      <p className="mt-4 text-[1.625rem] leading-[1.2] font-semibold md:text-[2.5rem]">{facility.disciplines.join(', ')} and others</p>
     </Chapter>
   </div>
 );

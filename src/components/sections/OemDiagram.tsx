@@ -12,7 +12,7 @@ export const OemDiagram = () => (
       {oems.map((o, i) => (
         <li key={o} className="group pb-6" style={{ '--i': i } as CSSProperties}>
           <SwitchSymbol kind="mcb" className="trace-y h-24 w-auto text-green md:h-32" />
-          <span className="trace-fade mt-1 block text-[0.9375rem] leading-tight xs:text-[1.0625rem] sm:pl-3 sm:text-[1.75rem] font-semibold tracking-tight lg:text-[2.75rem]" style={{ fontStretch: '110%' }}>{o}</span>
+          <span className="trace-fade mt-1 block text-[0.9375rem] leading-tight xs:text-[1.0625rem] sm:pl-3 sm:text-[1.75rem] font-semibold tracking-tight lg:text-[2rem]" style={{ fontStretch: '110%' }}>{o}</span>
         </li>
       ))}
     </ul>

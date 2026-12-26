@@ -28,7 +28,7 @@ export const Categories = () => (
                   <DeviceImage image={c.image} decorative eager={i === 0} className="band-device h-60 w-auto md:h-88" />
                 </div>
                 <Reveal className={`category-plate md:row-start-1 ${flip ? 'md:col-start-7 md:col-end-13' : 'md:col-start-1 md:col-end-8'}`}>
-                  <h2 className="text-[2rem] leading-[1.05] md:text-[3.5rem]">{c.name}</h2>
+                  <h2 className="text-[1.75rem] leading-[1.08] md:text-[2.75rem]">{c.name}</h2>
                   <p className="mt-4 max-w-[44ch] text-lg leading-snug">{productsInCategory(c.slug).map((p) => p.name).join(', ')}</p>
                   <TravelArrow className="mt-6 size-9" />
                 </Reveal>

@@ -19,9 +19,9 @@ export const About = () => (
         <Breadcrumbs trail={[{ label: 'About us' }]} />
         <SplitHeading as="h1" onLoad className="display-xl mt-10 lg:mt-16">About us</SplitHeading>
       </div>
-      <div className="relative mt-6 lg:-mt-6">
+      <div className="relative mt-8">
         <p aria-hidden="true" className="about-year">{facility.figures[0].value}</p>
-        <div className="device-row absolute inset-x-0 bottom-0 h-full" style={{ '--device': 'min(23rem, 24vw)' } as CSSProperties}>
+        <div className="device-row absolute inset-x-0 bottom-0 h-full" style={{ '--device': 'min(16rem, 16.5vw)' } as CSSProperties}>
           <div className="rail animate-[grow-x_1100ms_var(--ease-out)_backwards] opacity-100!" style={{ '--rail': 'calc(var(--device) * 0.27)', transformOrigin: 'left' } as CSSProperties} />
           <div className="shell relative flex h-full items-center justify-end gap-[2vw]">
             {ranges[0]?.devices.slice(3).map((d, i) => (
@@ -34,7 +34,7 @@ export const About = () => (
 
     <section className="shell grid gap-x-10 gap-y-6 py-18 md:py-32 lg:grid-cols-12">
       <SplitHeading className="text-xl leading-snug lg:col-span-3 lg:pt-3">Company profile</SplitHeading>
-      <Reveal as="p" className="text-[1.5rem] leading-[1.35] font-medium md:text-[2.375rem] md:leading-[1.28] lg:col-span-9">{profile}</Reveal>
+      <Reveal as="p" className="text-[1.25rem] leading-normal font-medium md:text-[1.75rem] md:leading-[1.4] lg:col-span-9">{profile}</Reveal>
     </section>
 
     <section className="relative">
@@ -47,7 +47,7 @@ export const About = () => (
         <Reveal variant="wipe" className="-mt-20 md:-mt-36"><SwitchSymbol kind="mcb" state="closed" className="h-44 w-auto text-lime md:h-full md:max-h-[34rem]" /></Reveal>
         <div>
           <SplitHeading className="text-xl">Quality policy</SplitHeading>
-          <Reveal as="p" delay={120} className="mt-6 text-[1.75rem] leading-[1.2] font-semibold tracking-tight md:text-[3.5rem] md:leading-[1.12]">
+          <Reveal as="p" delay={120} className="mt-6 text-[1.5rem] leading-[1.25] font-semibold tracking-tight md:text-[2.5rem] md:leading-[1.2]">
             {policyParts.map((part, i) => (i % 2 ? <span key={i} className="text-lime">{part}</span> : part))}
           </Reveal>
         </div>

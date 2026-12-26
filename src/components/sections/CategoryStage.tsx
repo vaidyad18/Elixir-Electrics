@@ -29,7 +29,7 @@ export const CategoryStage = () => {
                 <Link to={paths.category(c.slug)} data-active={i === active || undefined} className="category-row group">
                   <DeviceImage image={c.image} decorative className="h-18 w-18 shrink-0 lg:hidden" />
                   <span className="grow">
-                    <h3 className="text-[1.375rem] leading-tight md:text-[2rem]">{c.name}</h3>
+                    <h3 className="text-[1.25rem] leading-tight md:text-[1.625rem]">{c.name}</h3>
                     <span className="mt-1.5 block text-base leading-snug text-white/75">{productsInCategory(c.slug).map((p) => p.name).join(', ')}</span>
                   </span>
                   <TravelArrow className="size-6 text-lime md:size-7" />
