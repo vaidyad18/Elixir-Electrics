@@ -86,9 +86,9 @@ export const RangeHero = () => {
             {range.devices.map((d, i) => (
               <li key={d.image.key} className="relative animate-[clip-on_520ms_var(--ease-snap)_backwards]" style={{ animationDelay: `${(leaving ? 160 : 480) + i * 80}ms` }}>
                 <DeviceImage image={d.image} eager={!leaving} className="hero-device w-auto" />
-                <p className="rating absolute top-full left-1/2 mt-2 -translate-x-1/2 bg-ink-deep px-2 py-1 text-center text-base leading-tight whitespace-nowrap">
+                <p className="rating absolute top-full left-1/2 mt-2 -translate-x-1/2 bg-ink-deep px-1 py-1 text-center text-[0.8125rem] leading-tight xs:px-2 xs:text-base whitespace-nowrap">
                   {d.poles}
-                  <span className="hidden sm:inline">, marked {productImages[d.image.key].markings[0]?.value}</span>
+                  <span className="hero-marking">, marked {productImages[d.image.key].markings[0]?.value}</span>
                 </p>
               </li>
             ))}
@@ -116,7 +116,7 @@ export const RangeHero = () => {
               aria-controls="range-panel"
               tabIndex={i === active ? 0 : -1}
               onClick={() => select(i)}
-              className={`hero-tab group flex min-h-18 flex-col items-center justify-center gap-1 border-white/25 px-1 text-[0.875rem] font-semibold -outline-offset-4 sm:flex-row sm:gap-3 sm:text-base lg:border-l ${i ? 'border-l' : ''}`}
+              className={`hero-tab group flex min-h-18 flex-col items-center justify-center gap-1 border-white/25 px-0.5 text-[clamp(0.75rem,3.6vw,0.875rem)] font-semibold -outline-offset-4 sm:flex-row sm:gap-3 sm:text-base lg:border-l ${i ? 'border-l' : ''}`}
             >
               <SwitchSymbol kind={deviceKind(r.devices[0]!.image.key)} state={i === active ? 'closed' : 'auto'} className="h-9 w-auto sm:h-12" />
               {r.name}

@@ -56,7 +56,7 @@ const ProductView = ({ product }: { product: Product }) => {
             </div>
             <div className={row}><dt className="text-steel">Brand</dt><dd>{company.brand}</dd></div>
             <div className={row}>
-              <dt className="text-steel">Phone</dt><dd><a className="text-link" href={company.phones[0].href}>{company.phones[0].display}</a></dd>
+              <dt className="text-steel">Phone</dt><dd><a className="text-link inline-block py-1" href={company.phones[0].href}>{company.phones[0].display}</a></dd>
             </div>
           </dl>
         </div>

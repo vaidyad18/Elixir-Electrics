@@ -20,7 +20,7 @@ export const EnquiryProvider = ({ children }: { children: ReactNode }) => {
       <dialog
         ref={dialogRef}
         aria-labelledby="enquiry-title"
-        className="enquiry w-[min(40rem,calc(100%-2rem))] overflow-y-auto bg-white p-0 text-ink"
+        className="enquiry w-full sm:w-[min(40rem,calc(100%-2rem))] overflow-y-auto bg-white p-0 text-ink"
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       >
         <div className="p-6 sm:p-9">

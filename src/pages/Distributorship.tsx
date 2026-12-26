@@ -23,7 +23,7 @@ export const Distributorship = () => (
             {facility.figures.map((f) => (
               <div key={f.label}>
                 <dt className="font-semibold">{f.label}</dt>
-                <dd className="rating mt-1.5 text-[2.125rem] leading-none font-semibold md:text-[3rem]">
+                <dd className="rating mt-1.5 text-[clamp(1.625rem,8vw,2.125rem)] leading-none font-semibold md:text-[3rem]">
                   {f.label === 'Established' ? f.value : <MeterNumber value={f.value} />}
                 </dd>
                 {'unit' in f && <dd className="mt-1.5">{f.unit}</dd>}

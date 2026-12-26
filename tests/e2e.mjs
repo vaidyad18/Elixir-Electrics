@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const base = 'http://localhost:4300';
 const withEndpoint = 'http://localhost:4301';
-const viewports = [[1920, 1080], [1440, 900], [1280, 800], [1024, 768], [820, 1180], [390, 844], [320, 640]];
+const viewports = [[3840, 2160], [2560, 1440], [1920, 1080], [1440, 900], [1280, 800], [1024, 768], [820, 1180], [844, 390], [667, 375], [390, 844], [320, 640], [280, 653]];
 
 // A second build with an enquiry endpoint, to exercise real submission in the browser.
 const endpointDist = mkdtempSync(join(tmpdir(), 'elixir-e2e-'));
@@ -92,24 +92,29 @@ const tests = {
   },
 
   async 'no overflow at any viewport'() {
-    for (const [width, height] of viewports) {
-      const { page, close } = await open('/', { width, height });
-      for (const path of ['/', '/about', '/categories', '/products', '/products/63a-automatic-four-pole-rccb', '/distributorship', '/price-list', '/contact']) {
-        if (path !== '/') await page.goto(base + path);
-        const over = await page.evaluate(() => {
-          const w = document.documentElement.clientWidth;
-          const clipped = [...document.querySelectorAll('h1,h2,h3,a,button,dd,label,li img,.device-row img')].filter((e) => {
-            const r = e.getBoundingClientRect();
-            return r.width > 1 && !e.closest('[data-scroller], [aria-hidden=true]') && e.checkVisibility() && (r.right > w + 1 || r.left < -1);
-          }).map((e) => (e.textContent || e.alt).slice(0, 30));
-          const squashed = [...document.querySelectorAll('.device-row img')].filter((e) => Math.abs(e.clientWidth / e.clientHeight - e.naturalWidth / e.naturalHeight) > 0.02);
-          clipped.push(...squashed.map((e) => `distorted ${e.alt}`));
-          return { scroll: document.documentElement.scrollWidth - w, clipped };
-        });
-        check(over.scroll <= 0 && !over.clipped.length, `${path} at ${width}px overflows ${over.scroll}px ${over.clipped}`);
+    const queue = [...viewports];
+    const worker = async () => {
+      for (let size = queue.shift(); size; size = queue.shift()) {
+        const [width, height] = size;
+        const { page, close } = await open('/', { width, height });
+        for (const path of ['/', '/about', '/categories', '/products', '/products/63a-automatic-four-pole-rccb', '/distributorship', '/price-list', '/contact']) {
+          if (path !== '/') await page.goto(base + path);
+          const over = await page.evaluate(() => {
+            const w = document.documentElement.clientWidth;
+            const clipped = [...document.querySelectorAll('h1,h2,h3,a,button,dd,label,li img,.device-row img')].filter((e) => {
+              const r = e.getBoundingClientRect();
+              return r.width > 1 && !e.closest('[data-scroller], [aria-hidden=true]') && e.checkVisibility() && (r.right > w + 1 || r.left < -1);
+            }).map((e) => (e.textContent || e.alt).slice(0, 30));
+            const squashed = [...document.querySelectorAll('.device-row img')].filter((e) => Math.abs(e.clientWidth / e.clientHeight - e.naturalWidth / e.naturalHeight) > 0.02);
+            clipped.push(...squashed.map((e) => `distorted ${e.alt}`));
+            return { scroll: document.documentElement.scrollWidth - w, clipped };
+          });
+          check(over.scroll <= 0 && !over.clipped.length, `${path} at ${width}px overflows ${over.scroll}px ${over.clipped}`);
+        }
+        await close();
       }
-      await close();
-    }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
   },
 
   async 'legacy redirects'() {
@@ -258,7 +263,7 @@ const tests = {
   },
 
   async 'homepage sections fit one screen'() {
-    for (const [width, height] of [[1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
+    for (const [width, height] of [[1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440], [3440, 1440], [3840, 2160]]) {
       const { page, close } = await open('/', { width, height, reducedMotion: 'reduce' });
       const tall = await page.evaluate(() => [...document.querySelectorAll('main > section, footer > section, footer > div')]
         .map((e) => [e.querySelector('h1,h2,dt')?.textContent, Math.round(e.getBoundingClientRect().height)])

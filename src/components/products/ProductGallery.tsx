@@ -25,7 +25,7 @@ export const ProductGallery = ({ product, index, onSelect }: Props) => {
   );
 
   return (
-    <div className="modules relative flex h-[25rem] items-center justify-center overflow-hidden bg-panel sm:h-[34rem] lg:h-full" style={{ '--rail': '26%' } as CSSProperties}>
+    <div className="modules relative flex h-[25rem] items-center justify-center overflow-hidden bg-panel sm:h-[clamp(20rem,80svh,34rem)] lg:h-full" style={{ '--rail': '26%' } as CSSProperties}>
       {mount === 'rail' && <div className="rail animate-[fade-in_340ms]" />}
       <SwitchSymbol key={`symbol-${image.key}`} kind={deviceKind(image.key)} state="closed" className="contact-close absolute top-0 left-[8%] h-28 w-auto text-ink/70 lg:h-44" />
       <button type="button" aria-label="Enlarge photograph" onClick={() => lightbox.current?.showModal()} className="gallery-open group absolute inset-0 grid cursor-zoom-in place-items-center -outline-offset-8">
