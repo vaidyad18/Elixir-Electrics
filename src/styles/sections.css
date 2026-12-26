@@ -34,14 +34,15 @@
 
 @layer components {
   .figure-xl, .figure-lg { font-stretch: 78%; font-weight: 640; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; line-height: 1; }
-  .figure-xl { font-size: clamp(3.5rem, 8vw, 7rem); }
-  .figure-lg { font-size: clamp(2.5rem, 5vw, 4.25rem); }
+  .figure-xl { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+  .figure-lg { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
 
   .phone-xl {
     display: block; width: fit-content; font-stretch: 84%; font-weight: 640; letter-spacing: -0.03em; line-height: 1;
     font-size: clamp(2rem, 4.2vw, 3.75rem); white-space: nowrap;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 4px no-repeat; transition: background-size var(--t-slow) var(--ease-out);
   }
+  .phone-home { font-size: clamp(1.5rem, 2.4vw, 2rem); }
   .phone-xl:hover { background-size: 100% 4px; }
 
   /* ---------- Product card ---------- */

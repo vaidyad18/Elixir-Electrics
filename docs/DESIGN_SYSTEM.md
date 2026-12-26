@@ -27,7 +27,7 @@ This section takes precedence over anything above that it contradicts.
 - **Symbols.** `SwitchSymbol` draws the circuit breaker, isolator, residual current device and changeover as they appear
   on a wiring diagram. An open contact means "not chosen" or "not connected"; a closed one means "chosen" or "sent".
 - **Grounds.** Ink, lime, panel grey and white alternate at full width. Lime is used as a whole surface, not as an accent line.
-- **Scale.** Only the hero range name is set at window width. Figures stay between 2.5 and 7 rem, headings between 1.6 and 5 rem. `display-xl`, `display-lg`,
+- **Scale.** Only the hero range name is set at window width. Homepage figures stay under 2.75 rem, smaller than the headings, headings between 1.6 and 5 rem. `display-xl`, `display-lg`,
   `figure-xl`, `figure-lg` and `phone-xl` hold those sizes.
 - **Module hairlines.** `modules` repeats one vertical line per pole width behind devices.
 - **Motion.** Tokens, patterns and rules are in `MOTION_DESIGN_QA.md`.

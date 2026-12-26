@@ -18,7 +18,7 @@ export const EnquiryBand = () => {
         <div className="pb-4 md:pb-24">
           <SplitHeading className="title max-w-[24ch]">A company involved in Electrical Circuit Breaker and Double Pole Enclosure With MCB</SplitHeading>
           <Reveal>
-            <a href={company.phones[0].href} className="phone-xl mt-8 md:mt-12">{company.phones[0].display}</a>
+            <a href={company.phones[0].href} className="phone-xl phone-home mt-8">{company.phones[0].display}</a>
             <Button arrow variant="ink" className="mt-7" onClick={() => openEnquiry()}>Get enquiry</Button>
           </Reveal>
         </div>

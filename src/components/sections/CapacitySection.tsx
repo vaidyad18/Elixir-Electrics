@@ -9,9 +9,9 @@ const [established, capacity, area, manpower] = facility.figures;
 /** Poles move along the rail as the page scrolls: the assembly line behind the monthly figure. */
 export const CapacitySection = () => (
   <section className="relative overflow-hidden bg-panel" aria-label="Manufacturing capacity">
-    <Reveal as="dl" variant="stagger" className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 md:pt-24 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:items-end">
-      <div className="col-span-2 lg:col-span-1">
-        <dt className="text-lg font-semibold">{capacity.label}</dt>
+    <Reveal as="dl" variant="stagger" className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 md:pt-24 lg:grid-cols-[1fr_1fr_1fr_1fr] lg:items-end">
+      <div className="border-l-3 border-green pl-5">
+        <dt className="font-semibold">{capacity.label}</dt>
         <dd className="figure-xl mt-2"><MeterNumber value={capacity.value} /></dd>
         <dd className="mt-2 text-steel">{capacity.unit}</dd>
       </div>
