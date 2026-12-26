@@ -73,6 +73,6 @@ Production build, Chromium. Run with `npm test` and `npm run test:e2e`.
 
 ## Limits
 
-- Not tested in Safari or Firefox. The Google map cannot load in the test environment.
+- The homepage was viewed in Firefox 162 and WebKitGTK 2.52 (the engine family behind Safari); other pages, and Safari itself, were not. The Google map cannot load in the test environment.
 - Button and field colours, underlines (`background-size`), and the mobile menu's accordion height are not transform-based. They are small and short.
 - Product photographs are at most 500 px, so the enlarged view is softer than a high-resolution original would be.
