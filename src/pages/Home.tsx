@@ -1,7 +1,5 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
-import { ButtonLink } from '../components/common/Button';
-import { MeterNumber } from '../components/motion/MeterNumber';
 import { Reveal } from '../components/motion/Reveal';
 import { SplitHeading } from '../components/motion/SplitHeading';
 import { DeviceImage } from '../components/products/DeviceImage';
@@ -9,9 +7,10 @@ import { ProductRail } from '../components/products/ProductRail';
 import { CapacitySection } from '../components/sections/CapacitySection';
 import { CategoryStage } from '../components/sections/CategoryStage';
 import { EnquiryBand } from '../components/sections/EnquiryBand';
+import { MilestoneModules } from '../components/sections/MilestoneModules';
 import { OemDiagram } from '../components/sections/OemDiagram';
 import { RangeHero } from '../components/sections/RangeHero';
-import { milestones, profile } from '../data/company';
+import { profile } from '../data/company';
 import { products } from '../data/products';
 import { paths } from '../routes/paths';
 
@@ -50,22 +49,7 @@ export const Home = () => (
       <ProductRail products={products} />
     </section>
 
-    <section className="shell py-12 md:py-16">
-      <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1.4fr]">
-        <div>
-          <SplitHeading className="home-title">We're thriving and building better products</SplitHeading>
-          <ButtonLink arrow to={paths.distributorship} variant="outline" className="mt-5">Distributorship</ButtonLink>
-        </div>
-        <dl className="grid grid-cols-3 border-t-2 border-ink">
-          {milestones.map((m, i) => (
-            <Reveal key={m.label} delay={i * 90} className={`flex flex-col-reverse justify-end pt-7 pr-2 ${i ? 'border-l border-line pl-4 md:pl-8' : ''}`}>
-              <dt className="mt-3 text-steel md:text-lg">{m.label}</dt>
-              <dd className="figure-lg"><MeterNumber value={m.value} /></dd>
-            </Reveal>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <MilestoneModules />
 
     <EnquiryBand />
   </>

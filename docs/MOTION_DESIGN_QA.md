@@ -24,6 +24,7 @@ listed under Limits. There are no scroll listeners.
 | Capacity | Digits roll like a meter register; MCB poles travel along the rail as the page scrolls |
 | Home categories | The stage changes device with the pointed or focused row |
 | Product rail | Runs edge to edge. Native scrolling with snap points and a button on each side; the buttons wrap round at the ends |
+| Homepage milestones | Three modules drop onto the DIN rail in turn, each closes its contact, its lime strip lights and the digits roll. Plays once; shown finished with reduced motion |
 | Product cards | Lime rises behind the device, the device lifts, arrow travels, contact closes |
 | Catalogue filter | Remaining products travel to their new place; others fade; new ones rise |
 | Product page | Device stays in view while information scrolls (desktop); photographs clip on; ratings arrive row by row; enlarged view with arrow keys |

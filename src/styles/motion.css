@@ -53,6 +53,14 @@
   [data-reveal='in'].r-trace .trace-fade { transition: opacity 500ms calc(500ms + var(--i, 0) * 110ms); }
   [data-reveal='wait'].r-trace .trace-fade { opacity: 0; }
 
+  /* Modules drop onto the rail, then the contact closes and the lime strip lights. */
+  [data-reveal='in'].r-clip { transition: transform 620ms var(--ease-snap) var(--delay), opacity 240ms var(--delay); }
+  [data-reveal='wait'].r-clip { transform: translateY(-3.5rem); opacity: 0; }
+  [data-reveal='in'].r-clip .switch-arm { transition: transform var(--t-mid) var(--ease-snap) calc(var(--delay) + 560ms); }
+  [data-reveal='wait'].r-clip .switch-arm { transform: rotate(-27deg); }
+  [data-reveal='in'].r-clip::after { transition: transform 700ms var(--ease-out) calc(var(--delay) + 720ms); }
+  [data-reveal='wait'].r-clip::after { transform: scaleX(0); }
+
   /* Headings: words rise out of a mask. The mask leaves room for descenders. */
   .split-word { display: inline-block; clip-path: inset(-0.1em -0.1em -0.18em -0.1em); }
   .split-word > span { display: inline-block; }
