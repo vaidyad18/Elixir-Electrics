@@ -20,7 +20,7 @@ export const ProductRail = ({ products }: { products: Product[] }) => {
   };
 
   return (
-    <div className="relative">
+    <div className="rail-frame">
       <button type="button" aria-label="Previous products" onClick={() => move(-1)} className="rail-button left-0"><ArrowLeft aria-hidden="true" /></button>
       <ul ref={track} data-scroller aria-label="Products" className="product-rail">
         {products.map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}

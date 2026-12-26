@@ -56,7 +56,7 @@ Production build, Chromium. Run with `npm test` and `npm run test:e2e`.
 | --- | --- |
 | Type check, lint, build | Pass |
 | Unit and form tests | 17 of 17 |
-| Browser suite: every route, links, forms, filters, menus, axe on every page, overflow at seven widths | 2,470 checks, 0 failed |
+| Browser suite: every route, links, forms, filters, menus, axe on every page, overflow at seven widths | 2,475 checks, 0 failed |
 | New: gallery and lightbox, price list picker, product rail | Pass |
 | New: nothing stays hidden after scrolling 8 routes at 1440 and 390 px; layout shift under 0.05 on each | Pass |
 | New: reduced motion runs no animation; nothing hidden without JavaScript | Pass |

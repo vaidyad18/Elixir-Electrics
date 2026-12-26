@@ -4,10 +4,10 @@
 
   /* ---------- Hero ---------- */
   .hero {
-    --device: min(19rem, 38svh, calc((100vw - 4.25rem) / 2.95));
+    --device: min(18rem, 30svh, calc((100vw - 4.25rem) / 2.95));
     min-height: min(calc(100svh - 7.6rem), 62rem);
   }
-  .hero-stage { min-height: calc(var(--device) + 5.75rem); }
+  .hero-stage { min-height: calc(var(--device) + 4.5rem); }
   .hero-device { height: var(--device); filter: drop-shadow(0 1.25rem 1.25rem rgb(12 16 17 / 0.5)); }
   .hero-word {
     position: absolute; inset: 0; display: grid; place-items: center; overflow: clip;
@@ -22,7 +22,7 @@
   .hero-depth-front { transform: translateX(calc(var(--px, 0) * -1.25rem)); }
   /* Narrow screens: the name stands above the devices instead of behind them. */
   @media (width < 48rem) {
-    .hero-stage { min-height: calc(var(--device) + 9.5rem); }
+    .hero-stage { min-height: calc(var(--device) + 8rem); }
     .hero-word { place-items: start center; padding-top: 0.75rem; }
     .hero-stage > .rail, .hero-stage .shell { translate: 0 1.75rem; }
   }
@@ -60,6 +60,16 @@
     .product-card:hover .product-device { transform: translateY(-0.5rem) scale(1.09); }
   }
 
+  /* ---------- Homepage sections: each fits one laptop screen below the header ---------- */
+  .home-title { font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem); }
+  /* Cards on the rail are shorter than in the catalogue. */
+  .rail-frame { --stage: clamp(13rem, 32svh, 19rem); position: relative; }
+  .rail-frame .product-stage { height: var(--stage); }
+  .rail-frame .product-card h3 { font-size: 1.125rem; }
+  .rail-frame .product-card p { font-size: 0.9375rem; line-height: 1.4; }
+  .rail-frame .product-stage + div { padding: 1rem 1.25rem; }
+  .rail-frame .product-stage + div > :last-child { padding-top: 0.75rem; }
+
   /* ---------- Horizontal rail ---------- */
   /* Edge to edge. A whole number of cards fills the window, except on phones, where the next one shows that there is more. */
   .product-rail {
@@ -72,7 +82,7 @@
   @media (width >= 80rem) { .product-rail > li { flex-basis: 25%; } }
   @media (width >= 120rem) { .product-rail > li { flex-basis: 20%; } }
   .rail-button {
-    position: absolute; z-index: 2; top: calc(clamp(19rem, 27vw, 26rem) / 2); translate: 0 -50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+    position: absolute; z-index: 2; top: calc(var(--stage) / 2); translate: 0 -50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
     background: var(--color-ink-deep); color: var(--color-white); transition: background-color var(--t-mid), color var(--t-mid);
   }
   .rail-button:hover { background: var(--color-white); color: var(--color-ink-deep); }
@@ -81,7 +91,7 @@
   .rail-button:last-of-type:hover > svg { transform: translateX(0.25rem); }
 
   /* ---------- Category rows ---------- */
-  .category-row { position: relative; display: flex; align-items: center; gap: 1.25rem; padding-block: 1.15rem; }
+  .category-row { position: relative; display: flex; align-items: center; gap: 1.25rem; padding-block: 0.55rem; }
   @media (width >= 64rem) {
     .category-row > :not(svg) { transition: transform var(--t-mid) var(--ease-out); }
     .category-row[data-active] > :first-child, .category-row[data-active] > :nth-child(2) { transform: translateX(1.25rem); }
@@ -163,5 +173,9 @@
   .picker[aria-pressed='true'] .picker-device { transform: translateY(-0.25rem) scale(1.08); }
 }
 @layer components {
-  .footer-name { font-stretch: 114%; font-weight: 640; letter-spacing: -0.035em; line-height: 1; font-size: clamp(1.875rem, 4vw, 3.5rem); text-wrap: balance; }
+  .footer-name { font-stretch: 114%; font-weight: 640; letter-spacing: -0.035em; line-height: 1; font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-wrap: balance; }
+  .footer-form form { row-gap: 0.75rem; }
+  .footer-form label { margin-bottom: 0.25rem; }
+  .footer-form input.field { min-height: 2.75rem; padding-block: 0.4rem; }
+  .footer-form textarea.field { height: 5.5rem; }
 }

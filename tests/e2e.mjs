@@ -257,6 +257,17 @@ const tests = {
     await close();
   },
 
+  async 'homepage sections fit one screen'() {
+    for (const [width, height] of [[1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
+      const { page, close } = await open('/', { width, height, reducedMotion: 'reduce' });
+      const tall = await page.evaluate(() => [...document.querySelectorAll('main > section, footer > section, footer > div')]
+        .map((e) => [e.querySelector('h1,h2,dt')?.textContent, Math.round(e.getBoundingClientRect().height)])
+        .filter(([, h]) => h > window.innerHeight - 80));
+      check(!tall.length, `sections taller than the screen at ${width}x${height}: ${tall}`);
+      await close();
+    }
+  },
+
   async 'back to top'() {
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       for (const selector of ['.to-top', 'footer a[href="#top"]']) {

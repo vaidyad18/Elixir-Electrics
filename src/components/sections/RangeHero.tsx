@@ -53,13 +53,13 @@ export const RangeHero = () => {
 
   return (
     <section onPointerMove={onPointerMove} className="hero on-dark modules relative isolate flex flex-col overflow-hidden bg-ink text-white" aria-label="Introduction">
-      <div className="shell grid items-end gap-x-16 gap-y-6 pt-9 pb-5 md:pt-12 lg:grid-cols-[1.75fr_1fr]">
+      <div className="shell grid items-end gap-x-16 gap-y-4 pt-7 pb-3 lg:grid-cols-[1.5fr_1fr]">
         <SplitHeading as="h1" onLoad className="display-hero">MCBs, isolators, changeovers and RCCBs, made in New Delhi since 2001</SplitHeading>
         <div className="on-load" style={{ '--delay': '260ms' } as CSSProperties}>
-          <p className="text-lg leading-normal text-white/85">
+          <p className="text-base leading-normal text-white/85">
             Elixir Engineering &amp; Electrical Industries manufactures V-Safe low voltage switchgear at Mundka, with capacity for 5.0+ lakh MCB poles a month, catering to OEMs and export.
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-3">
             <Button arrow onClick={() => openEnquiry()}>Send an enquiry</Button>
             <ButtonLink to={paths.products} variant="outline">View products</ButtonLink>
           </div>
@@ -97,9 +97,9 @@ export const RangeHero = () => {
       </div>
 
       <div className="relative grid border-t border-white/25 bg-ink lg:grid-cols-[1.15fr_2.4fr]">
-        <Link to={paths.category(range.categorySlug)} className="group flex items-center justify-between gap-4 px-[clamp(1.25rem,4vw,3.5rem)] py-4 transition-colors hover:bg-ink-deep lg:py-0">
+        <Link to={paths.category(range.categorySlug)} className="group flex items-center justify-between gap-4 px-[clamp(1.25rem,4vw,3.5rem)] py-3 transition-colors hover:bg-ink-deep lg:py-0">
           <span>
-            <span key={range.id} className="block text-lg leading-snug font-semibold animate-[rise-in_340ms_var(--ease-out)]">{range.heading}</span>
+            <span key={range.id} className="block text-base leading-snug font-semibold animate-[rise-in_340ms_var(--ease-out)]">{range.heading}</span>
             <span className="text-link text-[0.9375rem]">View this category</span>
           </span>
           <TravelArrow className="size-6 text-lime" />
@@ -116,9 +116,9 @@ export const RangeHero = () => {
               aria-controls="range-panel"
               tabIndex={i === active ? 0 : -1}
               onClick={() => select(i)}
-              className={`hero-tab group flex min-h-22 flex-col items-center justify-center gap-1 border-white/25 px-1 text-[0.875rem] font-semibold -outline-offset-4 sm:flex-row sm:gap-3 sm:text-lg lg:border-l ${i ? 'border-l' : ''}`}
+              className={`hero-tab group flex min-h-18 flex-col items-center justify-center gap-1 border-white/25 px-1 text-[0.875rem] font-semibold -outline-offset-4 sm:flex-row sm:gap-3 sm:text-base lg:border-l ${i ? 'border-l' : ''}`}
             >
-              <SwitchSymbol kind={deviceKind(r.devices[0]!.image.key)} state={i === active ? 'closed' : 'auto'} className="h-11 w-auto sm:h-14" />
+              <SwitchSymbol kind={deviceKind(r.devices[0]!.image.key)} state={i === active ? 'closed' : 'auto'} className="h-9 w-auto sm:h-12" />
               {r.name}
             </button>
           ))}

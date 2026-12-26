@@ -18,32 +18,32 @@ export const CategoryStage = () => {
   return (
     <section className="on-dark relative overflow-hidden bg-ink-deep text-white">
       <div className="grid lg:grid-cols-[1.35fr_1fr]">
-        <div className="py-18 pr-[clamp(1.25rem,4vw,3.5rem)] pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-86rem)/2+3.5rem))] md:py-28">
-          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-            <SplitHeading className="title">Our categories</SplitHeading>
+        <div className="py-10 pr-[clamp(1.25rem,4vw,3.5rem)] pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-86rem)/2+3.5rem))] md:py-10">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+            <SplitHeading className="home-title">Our categories</SplitHeading>
             <Link to={paths.categories} className="text-link py-1.5 font-semibold">View all categories</Link>
           </div>
           <Reveal as="ul" variant="stagger" className="border-t border-white/20">
             {categories.map((c, i) => (
               <li key={c.slug} className="border-b border-white/20" onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
                 <Link to={paths.category(c.slug)} data-active={i === active || undefined} className="category-row group">
-                  <DeviceImage image={c.image} decorative className="h-18 w-18 shrink-0 lg:hidden" />
+                  <DeviceImage image={c.image} decorative className="h-13 w-13 shrink-0 lg:hidden" />
                   <span className="grow">
-                    <h3 className="text-[1.25rem] leading-tight md:text-[1.625rem]">{c.name}</h3>
-                    <span className="mt-1.5 block text-base leading-snug text-white/75">{productsInCategory(c.slug).map((p) => p.name).join(', ')}</span>
+                    <h3 className="text-[1.0625rem] leading-tight md:text-[1.1875rem]">{c.name}</h3>
+                    <span className="mt-0.5 block text-[0.9375rem] leading-snug text-white/75">{productsInCategory(c.slug).map((p) => p.name).join(', ')}</span>
                   </span>
-                  <TravelArrow className="size-6 text-lime md:size-7" />
+                  <TravelArrow className="size-5 text-lime" />
                 </Link>
               </li>
             ))}
           </Reveal>
         </div>
         <div aria-hidden="true" className="modules relative hidden bg-lime lg:block" style={{ '--hairline': 'rgb(41 49 51 / 0.13)' } as CSSProperties}>
-          <div className="sticky top-20 flex h-[calc(100vh-5rem)] max-h-[60rem] items-center justify-center overflow-hidden text-ink-deep">
-            <div className={`rail transition-opacity duration-300 ${onRail ? 'opacity-100!' : 'opacity-0!'}`} style={{ '--rail': '7rem' } as CSSProperties} />
+          <div className="flex h-full items-center justify-center overflow-hidden text-ink-deep">
+            <div className={`rail transition-opacity duration-300 ${onRail ? 'opacity-100!' : 'opacity-0!'}`} style={{ '--rail': '6rem' } as CSSProperties} />
             <div key={current.slug} className="contents">
-              <SwitchSymbol kind={deviceKind(current.image.key)} state="closed" className="absolute top-0 left-10 h-44 w-auto animate-[fade-in_340ms_var(--ease-out)]" />
-              <DeviceImage image={current.image} decorative className="h-[min(26rem,56vh)] w-auto max-w-[78%] animate-[clip-on_480ms_var(--ease-snap)] drop-shadow-2xl" />
+              <SwitchSymbol kind={deviceKind(current.image.key)} state="closed" className="absolute top-0 left-10 h-32 w-auto animate-[fade-in_340ms_var(--ease-out)]" />
+              <DeviceImage image={current.image} decorative className="h-[min(22rem,48vh)] w-auto max-w-[78%] animate-[clip-on_480ms_var(--ease-snap)] drop-shadow-2xl" />
             </div>
           </div>
         </div>
